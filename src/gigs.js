@@ -2,6 +2,7 @@ import './styles.css'
 import { Header, initMobileMenu } from './components/Header.js'
 import { Footer } from './components/Footer.js'
 import { gigs, past } from './data/gigs.js'
+import { YouTubeEmbed } from './components/YouTubeEmbed.js'
 
 const liveVideos = [
   { id: 'PhxqcA-gpp4', title: 'man, woman / yours live at Twisted Trees - Lemon Eye' },
@@ -78,14 +79,7 @@ document.querySelector('#app').innerHTML = `
       <div class="live-grid">
         ${liveVideos.map(v => `
           <div class="video-wrap">
-            <iframe
-              src="https://www.youtube.com/embed/${v.id}"
-              title="${v.title}"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen
-              loading="lazy"
-            ></iframe>
+            ${YouTubeEmbed({ id: v.id, title: v.title })}
           </div>
         `).join('')}
       </div>

@@ -3,6 +3,7 @@ import { Header, initMobileMenu } from './components/Header.js'
 import { Footer } from './components/Footer.js'
 import { SignupForm, initSignupForm } from './components/SignupForm.js'
 import { SOCIALS_FORM } from './lib/signup-config.js'
+import { YouTubeEmbed } from './components/YouTubeEmbed.js'
 //import { initCursorHearts } from './cursor-hearts.js'
 
 const outOfReachPlatforms = [
@@ -71,14 +72,7 @@ const liveHTML = `
     <div class="live-grid">
       ${liveVideos.map(v => `
         <div class="video-wrap">
-          <iframe
-            src="https://www.youtube.com/embed/${v.id}"
-            title="${v.title}"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-            loading="lazy"
-          ></iframe>
+          ${YouTubeEmbed({ id: v.id, title: v.title })}
         </div>
       `).join('')}
     </div>

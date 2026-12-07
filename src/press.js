@@ -2,6 +2,7 @@ import './styles.css'
 import { Header, initMobileMenu } from './components/Header.js'
 import { Footer, socials } from './components/Footer.js'
 import { gigs } from './data/gigs.js'
+import { YouTubeEmbed } from './components/YouTubeEmbed.js'
 
 function formatDate(iso) {
   return new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', {
@@ -149,13 +150,7 @@ But it’s not just their music that stands out - Lemon Eye’s live performance
     <h2 class="band-heading">Live</h2>
     <div class="press-video">
       <div class="video-wrap">
-        <iframe
-          src="https://www.youtube.com/embed/qQNY8fiCLjg"
-          title="Lemon Eye — Live"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
+        ${YouTubeEmbed({ id: 'qQNY8fiCLjg', title: 'Lemon Eye — Live' })}
       </div>
     </div>
 

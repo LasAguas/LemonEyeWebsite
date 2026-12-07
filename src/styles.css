@@ -410,6 +410,36 @@ img { max-width: 100%; height: auto; display: block; }
   border-radius: 4px;
 }
 
+/* YouTube placeholder shown until Play or cookie consent */
+.video-consent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  width: 100%;
+  overflow: hidden;
+  border: 0;
+  border-radius: 4px;
+  background: #1f2123;
+  color: #f2eae7;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.video-consent:hover,
+.video-consent:focus-visible {
+  background: #2f3235;
+}
+
+.video-consent__play { font-size: 1rem; font-weight: 700; }
+.video-consent__title { font-size: 0.8rem; }
+.video-consent__note { font-size: 0.7rem; opacity: 0.7; }
+
 /* ========== Footer ========== */
 .site-footer {
   border-top: 1px solid rgba(242, 234, 231, 0.06);

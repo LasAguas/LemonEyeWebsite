@@ -2,26 +2,22 @@
 // signup forms (src/components/SignupForm.js and NewsletterForm.js).
 // See the las-aguas-signup-form skill for the dashboard API contract.
 
+import { hasConsent, onConsent } from './consent.js'
+
 const API_BASE = 'https://lasaguasproductions.com'
 const TOKEN_KEY = 'laf_sid'
 
-// Mirrors the consent model in public/assets/js/tracker.js.
-function hasConsent() {
-  return /(?:^|;\s*)le_consent=true(?:;|$)/.test(document.cookie)
-}
-
-// Ties a pageview to a later sign-up. Only persists across visits once
-// cookies have been accepted; before that it lives for this visit only, so
-// no cross-visit identifier is stored without consent.
+// Ties a pageview to a later sign-up. Without cookie consent nothing is read
+// or stored: the sign-up just carries a throwaway id.
 export function sessionToken() {
   const fallback = () => `${Date.now()}-${Math.random().toString(36).slice(2)}`
   const make = () => (window.crypto && crypto.randomUUID && crypto.randomUUID()) || fallback()
+  if (!hasConsent()) return make()
   try {
-    let token = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY)
+    let token = localStorage.getItem(TOKEN_KEY)
     if (!token) {
       token = make()
-      const store = hasConsent() ? localStorage : sessionStorage
-      store.setItem(TOKEN_KEY, token)
+      localStorage.setItem(TOKEN_KEY, token)
     }
     return token
   } catch {
@@ -49,20 +45,23 @@ function readUTM() {
 
 // Records a pageview -> referrer, UTM, language (+ device/geo server-side).
 // Fire-and-forget: analytics must never block or break the page.
+// Waits for cookie consent, and never sends if it isn't given.
 export function trackPageview(formId) {
   if (!formId) return
-  fetch(`${API_BASE}/api/forms-public/track`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    keepalive: true,
-    body: JSON.stringify({
-      formId,
-      sessionToken: sessionToken(),
-      referrer: document.referrer,
-      utm: readUTM(),
-      language: navigator.language,
-    }),
-  }).catch(() => {})
+  onConsent(() => {
+    fetch(`${API_BASE}/api/forms-public/track`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
+      body: JSON.stringify({
+        formId,
+        sessionToken: sessionToken(),
+        referrer: document.referrer,
+        utm: readUTM(),
+        language: navigator.language,
+      }),
+    }).catch(() => {})
+  })
 }
 
 // Submits a sign-up. `values` is a flat {fieldName: value} map (email, name,

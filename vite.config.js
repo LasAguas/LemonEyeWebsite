@@ -1,6 +1,7 @@
 import { resolve } from 'path'
 import { defineConfig } from 'vite'
 import fs from 'fs'
+import { prerender } from './prerender.js'
 
 // Rewrite extensionless URLs (e.g. /socials) to their .html file in dev.
 function cleanUrls() {
@@ -24,7 +25,7 @@ function cleanUrls() {
 export default defineConfig({
   root: '.',
   publicDir: 'public',
-  plugins: [cleanUrls()],
+  plugins: [cleanUrls(), prerender()],
   build: {
     outDir: 'dist',
     rollupOptions: {

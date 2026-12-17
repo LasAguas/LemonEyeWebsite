@@ -7,6 +7,7 @@ import { YouTubeEmbed } from './components/YouTubeEmbed.js'
 const liveVideos = [
   { id: 'PhxqcA-gpp4', title: 'man, woman / yours live at Twisted Trees - Lemon Eye' },
   { id: 'qQNY8fiCLjg', title: 'Come Clean - Live at Lark' },
+  { id: 'YuVl3yvY32M', title: 'Eyes on You, Live from Prachtwerk - Lemon Eye' },
 ]
 
 function formatDate(iso) {

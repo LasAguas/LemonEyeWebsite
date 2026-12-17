@@ -1,5 +1,9 @@
 // A YouTube video that doesn't contact YouTube until the visitor presses Play
 // or has accepted cookies. Place it inside a .video-wrap.
+//
+// The poster image is served from this site (public/images/video-thumbs/<id>.jpg),
+// never from YouTube, so showing it doesn't contact YouTube either. If the file
+// is missing the image hides itself and the plain dark placeholder shows.
 import { hasConsent, onConsent } from '../lib/consent.js'
 
 function createPlayer(id, title, autoplay) {
@@ -21,10 +25,11 @@ export function YouTubeEmbed({ id, title }) {
   if (hasConsent()) return createPlayer(id, title).outerHTML
 
   return `
-    <button type="button" class="video-consent" data-video-id="${id}" data-video-title="${title}">
-      <span class="video-consent__play">&#9654; Play video</span>
+    <button type="button" class="video-consent" data-video-id="${id}" data-video-title="${title}" aria-label="Play video: ${title}">
+      <img class="video-consent__thumb" src="/images/video-thumbs/${id}.jpg" alt="" loading="lazy" onerror="this.remove()">
+      <span class="video-consent__play" aria-hidden="true"></span>
       <span class="video-consent__title">${title}</span>
-      <span class="video-consent__note">Loads from YouTube, which may set cookies and collect data.</span>
+      <span class="video-consent__note">Plays via YouTube, which may set cookies.</span>
     </button>
   `
 }
